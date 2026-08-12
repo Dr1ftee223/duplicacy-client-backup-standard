@@ -1,0 +1,15 @@
+name: duplicacy-client-backup-standard
+services:
+  duplicacy:
+    build:
+      context: .
+      args:
+        DUPLICACY_VERSION: ${DUPLICACY_VERSION:-3.2.5}
+    working_dir: /workspace
+    env_file:
+      - .env
+    volumes:
+      - .:/workspace
+      - ./tmp:/tmp
+      - /:/host:ro
+    entrypoint: ["/bin/sh"]

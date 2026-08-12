@@ -1,0 +1,32 @@
+﻿name: duplicacy-client-backup-standard
+services:
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    env_file:
+      - minio.env
+    ports:
+      - "9300:9000"
+      - "9301:9001"
+    volumes:
+      - ./minio-data:/data
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      - minio
+    env_file:
+      - minio.env
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "until mc alias set local http://minio:9000 "$${MINIO_ROOT_USER}" "$${MINIO_ROOT_PASSWORD}"; do sleep 2; done;
+      mc mb --ignore-existing local/duplicacy-backups;
+      mc anonymous set none local/duplicacy-backups"
+
+  duplicacy:
+    extends:
+      file: docker-compose.yml
+      service: duplicacy
+    depends_on:
+      minio-init:
+        condition: service_completed_successfully

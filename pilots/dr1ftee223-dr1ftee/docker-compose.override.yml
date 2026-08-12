@@ -1,0 +1,8 @@
+services:
+  duplicacy:
+    env_file:
+      - pilots/dr1ftee223-dr1ftee/.env
+    volumes:
+      - .:/workspace
+      - ./tmp:/tmp
+      - /:/host:ro

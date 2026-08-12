@@ -1,0 +1,7 @@
+﻿.env
+minio.env
+pilots/*/.env
+minio-data/
+tmp/*
+!tmp/.gitkeep
+*.log
